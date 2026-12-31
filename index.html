@@ -18,7 +18,7 @@ h1{font-weight:400;font-size:clamp(1.2rem,3.5vw,2rem);line-height:1.1;text-trans
 h1 b,.script{font-family:'Pinyon Script',cursive;font-weight:400;text-transform:none}
 h1 b{font-size:2.3em}
 .photos{display:flex;align-items:center;justify-content:center;gap:5vw;width:100%}
-.ph{border:5px solid var(--red);background:#f3e6e8;cursor:pointer;position:relative;aspect-ratio:1;width:24vw;max-width:240px;display:grid;place-items:center;font-size:.95rem}
+.ph{border:5px solid var(--red);background:#f3e6e8;position:relative;aspect-ratio:1;width:24vw;max-width:240px;display:grid;place-items:center;font-size:.95rem}
 .ph.mid{width:40vw;max-width:360px}
 .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .tag{position:absolute;z-index:2;background:#8d3a4a;color:#fff;font-size:1.5rem;padding:2px 14px;pointer-events:none}
@@ -108,23 +108,25 @@ section.on{overflow:hidden}
 #home .white .link{left:0!important;right:0;margin:auto;width:max-content}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 *,*::before,*::after{font-family:'Cormorant Garamond',serif!important}
+#paper h3:empty{display:none}
 </style>
 </head>
 <body>
+<audio id="song" src="superpower.mp3" autoplay loop preload="auto"></audio>
 <main>
   <section class="on" id="intro">
     <div class="stage"><div class="canvas">
       <p class="hint">Tap the envelope to open</p>
-      <button class="env2 big" onclick="openIntro(this)" aria-label="Open the envelope"><span class="pocket"><span class="e-back"></span><span class="e-card">Happy New Year<small>a little something for 2027</small></span><span class="e-front"></span><span class="e-flap"></span><span class="seal">M</span></span></button>
+      <button class="env2 big" onclick="openIntro(this)" aria-label="Open the envelope"><span class="pocket"><span class="e-back"></span><span class="e-card">Happy New Year<small>a little something for 2027</small></span><span class="e-front"></span><span class="e-flap"></span><span class="seal">H</span></span></button>
     </div></div>
   </section>
 
   <section id="home">
     <div class="stage"><div class="canvas"><div class="white">
-      <div class="title"><h1>Happy New Year</h1><p>✦ from @gaanggers to Maha ✦</p></div>
-      <label class="ph" style="left:calc(18*var(--u));top:calc(152*var(--u));width:calc(225*var(--u));height:calc(209*var(--u))">Add photo<input type="file" accept="image/*" hidden><img src="foto1.jpg" alt="" onerror="this.hidden=true"></label>
-      <label class="ph" style="left:calc(294*var(--u));top:calc(93*var(--u));width:calc(319*var(--u));height:calc(306*var(--u))">Add photo<input type="file" accept="image/*" hidden><img src="foto2.jpg" alt="" onerror="this.hidden=true"></label>
-      <label class="ph" style="left:calc(654*var(--u));top:calc(152*var(--u));width:calc(226*var(--u));height:calc(210*var(--u))">Add photo<input type="file" accept="image/*" hidden><img src="foto3.jpg" alt="" onerror="this.hidden=true"></label>
+      <div class="title"><h1>Happy New Year</h1><p>✦ from G to Hardest ✦</p></div>
+      <div class="ph" style="left:calc(18*var(--u));top:calc(152*var(--u));width:calc(225*var(--u));height:calc(209*var(--u))"><img src="photo1.jpg" alt="" onerror="this.hidden=true"></div>
+      <div class="ph" style="left:calc(294*var(--u));top:calc(93*var(--u));width:calc(319*var(--u));height:calc(306*var(--u))"><img src="photo2.jpg" alt="" onerror="this.hidden=true"></div>
+      <div class="ph" style="left:calc(654*var(--u));top:calc(152*var(--u));width:calc(226*var(--u));height:calc(210*var(--u))"><img src="photo3.jpg" alt="" onerror="this.hidden=true"></div>
       <span class="tag script" style="left:calc(274*var(--u));top:calc(147*var(--u));width:calc(71*var(--u));height:calc(25*var(--u))">2026</span>
       <span class="tag script" style="left:calc(574*var(--u));top:calc(262*var(--u));width:calc(72*var(--u));height:calc(31*var(--u))">2027</span>
       <button class="link" style="left:calc(401*var(--u));top:calc(405*var(--u))" onclick="go('letters')">Open your cards</button>
@@ -134,7 +136,7 @@ section.on{overflow:hidden}
   <section id="letters">
     <div class="stage"><div class="canvas"><div class="white">
       <h2><b>C</b>hoose a card</h2>
-      <div class="row"><button class="env2" onclick="openCard(this,0)"><span class="pocket"><span class="e-back"></span><span class="e-card">open me</span><span class="e-front"></span><span class="e-flap"></span><span class="seal">M</span></span>Card 1</button><button class="env2" onclick="openCard(this,1)"><span class="pocket"><span class="e-back"></span><span class="e-card">open me</span><span class="e-front"></span><span class="e-flap"></span><span class="seal">M</span></span>Card 2</button><button class="env2" onclick="openCard(this,2)"><span class="pocket"><span class="e-back"></span><span class="e-card">open me</span><span class="e-front"></span><span class="e-flap"></span><span class="seal">M</span></span>Card 3</button></div>
+      <div class="row"><button class="env2" onclick="openCard(this,0)"><span class="pocket"><span class="e-back"></span><span class="e-card">open me</span><span class="e-front"></span><span class="e-flap"></span><span class="seal">H</span></span>Card 1</button><button class="env2" onclick="openCard(this,1)"><span class="pocket"><span class="e-back"></span><span class="e-card">open me</span><span class="e-front"></span><span class="e-flap"></span><span class="seal">H</span></span>Card 2</button><button class="env2" onclick="openCard(this,2)"><span class="pocket"><span class="e-back"></span><span class="e-card">open me</span><span class="e-front"></span><span class="e-flap"></span><span class="seal">H</span></span>Card 3</button></div>
       <button class="link back2" onclick="go('home')">Back</button>
     </div></div></div>
   </section>
@@ -165,30 +167,9 @@ section.on{overflow:hidden}
 <script>
 // ===== EDIT YOUR LETTERS HERE =====
 const LETTERS = [
-{title:"Happy New Year!", text:`Dear Maha,
-
-Happy New Year! Thank you for being such a fun friend all through 2026.
-
-I hope 2027 brings you good things, great health, and lots of good food.
-
-From,
-@gaanggers`},
-{title:"Thank you", text:`Dear Maha,
-
-Thank you for listening to my stories, laughing at the silly stuff, and being there when I needed a friend.
-
-You're awesome, seriously.
-
-From,
-@gaanggers`},
-{title:"For 2027", text:`Dear Maha,
-
-I hope your plans work out, one by one.
-
-And let's actually hang out more this year, not just talk about it.
-
-From,
-@gaanggers`}
+{title:"Happy New Year Hardest @___@", text:`I hope this year brings you more happiness, blessings, good health, and endless opportunities. may all your dreams and wishes come true, and may you achieve everything your heart desires. always take care of yourself, stay happy, and never lose hope. you deserve all the good things life has to offer. wishing you the best year ahead 🥇✌🏻`},
+{title:"", text:`i wish semua yang lagi lu perjuangin sekarang bisa bisa dapetin hasil terbaikk. may every little effort lead you to something beautiful. semangat belajarnyaa 🤚🏻 I hope all your hard work pays off and brings you closer to everything you’ve been dreaming of, always rooting for u`},
+{title:"", text:`i hope life treats you kindly, and i hope you always find reasons to smile, even on your hardest day. bcs no matter what, i just want to see you happy >___•`}
 ];
 
 function go(id){
@@ -210,13 +191,6 @@ function openCard(el,i){
     el.classList.remove('opened'); go('paper'); busy=false;
   },4100);
 }
-// click a photo box to try a photo (preview only, not saved)
-document.querySelectorAll('.ph input').forEach(inp=>inp.onchange=()=>{
-  if(!inp.files[0])return;
-  const img=inp.parentNode.querySelector('img');
-  img.src=URL.createObjectURL(inp.files[0]);
-  img.hidden=false;
-});
 document.querySelector('.bg').innerHTML=Array.from({length:14},()=>'<div>'+'happy new year ✦ '.repeat(12)+'</div>').join('');
 document.querySelectorAll('#bow,#paper').forEach(sec=>{
   for(let i=0;i<28;i++){
@@ -225,6 +199,13 @@ document.querySelectorAll('#bow,#paper').forEach(sec=>{
     sec.appendChild(c);
   }
 });
+</script>
+<script>
+// browser memblokir autoplay bersuara, jadi lagu juga dimulai di tap pertama
+const song=document.getElementById('song');
+function playSong(){song.play().then(()=>removeEventListener('click',playSong,true)).catch(()=>{})}
+addEventListener('click',playSong,true);
+playSong();
 </script>
 </body>
 </html>
