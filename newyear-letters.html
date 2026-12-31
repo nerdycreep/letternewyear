@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Happy New Year</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,300;1,500&display=swap" rel="stylesheet">
+<style>
+:root{--red:#700010;--paper:#fff;--env:#8c1424;--envd:#5e000d}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--red);font-family:'Cormorant Garamond',serif;color:var(--red);min-height:100vh;min-height:100dvh;display:flex;padding:18px}
+main{background:var(--red);flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;padding:24px 0;overflow:hidden}
+section{display:none;width:100%;flex-direction:column;align-items:center;gap:28px;text-align:center}
+section.on{display:flex;animation:in .6s}
+@keyframes in{from{opacity:0}}
+header{display:flex;align-items:center;justify-content:center;gap:clamp(16px,8vw,90px);font-size:1.2rem}
+h1{font-weight:400;font-size:clamp(1.2rem,3.5vw,2rem);line-height:1.1;text-transform:uppercase}
+h1 b,.script{font-family:'Pinyon Script',cursive;font-weight:400;text-transform:none}
+h1 b{font-size:2.3em}
+.photos{display:flex;align-items:center;justify-content:center;gap:5vw;width:100%}
+.ph{border:5px solid var(--red);background:#f3e6e8;cursor:pointer;position:relative;aspect-ratio:1;width:24vw;max-width:240px;display:grid;place-items:center;font-size:.95rem}
+.ph.mid{width:40vw;max-width:360px}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tag{position:absolute;z-index:2;background:#8d3a4a;color:#fff;font-size:1.5rem;padding:2px 14px;pointer-events:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+button:focus-visible{outline:3px solid #c9a15a;outline-offset:4px}
+.link{text-decoration:underline;font-size:1.4rem}
+h2{font:400 2.4rem 'Pinyon Script',cursive}
+dialog{margin:auto;border:10px solid var(--red);width:min(92vw,520px);max-height:85vh;padding:32px 28px;color:#3d1118;font-size:1.3rem;line-height:1.6;text-align:left}
+dialog[open]{animation:up .6s}
+@keyframes up{from{opacity:0;transform:translateY(60px)}}
+dialog::backdrop{background:#2a0006cc}
+dialog p{white-space:pre-line;margin:12px 0 20px}
+dialog .script{font-size:2rem}
+#home.on{position:fixed;inset:0;background:var(--red);justify-content:center}
+.stage{container-type:inline-size;width:min(100vw,100dvh*951/553)}
+.canvas{--u:calc(100cqw/951);position:relative;aspect-ratio:951/553;text-align:left}
+.white{position:absolute;left:calc(27*var(--u));top:calc(51*var(--u));width:calc(897*var(--u));height:calc(454*var(--u));background:#fff;overflow:hidden}
+.white>*{position:absolute;white-space:nowrap}
+.white .t{font-size:calc(19*var(--u))}
+.white h1{display:flex;align-items:center;font-size:calc(19*var(--u));line-height:1}
+.white h1 b{font-size:calc(66*var(--u));margin-right:calc(-4*var(--u))}
+.white h1 em{font-style:normal;display:block;text-align:right}
+.white h1 i{font:400 calc(31*var(--u)) 'Pinyon Script',cursive;text-transform:none}
+.white .ph{max-width:none;aspect-ratio:auto;border-width:calc(6*var(--u));font-size:calc(16*var(--u))}
+.white .tag{display:grid;place-items:center;padding:0;font-size:calc(21*var(--u))}
+.white .link{font-size:calc(20*var(--u))}
+section.on{position:fixed;inset:0;background:var(--red);justify-content:center}
+.white h2{left:0;right:0;top:calc(40*var(--u));text-align:center;font:400 calc(30*var(--u)) 'Cormorant Garamond',serif;text-transform:uppercase}
+.white h2 b{font:400 calc(64*var(--u)) 'Pinyon Script',cursive}
+.row{inset:calc(160*var(--u)) 0 auto;display:flex;justify-content:center;gap:calc(22*var(--u))}
+.white .back2{right:calc(24*var(--u));bottom:calc(14*var(--u));z-index:3}
+@keyframes pulse{50%{opacity:.55}}
+#home .white{background:var(--red);color:#fff}
+#home .ph{border-color:#fff;color:var(--red)}
+#home .tag{background:#fff;color:var(--red)}
+#home h1 b{margin-right:calc(8*var(--u))}
+.hint{position:absolute;left:0;right:0;top:calc(14*var(--u));text-align:center;color:#fbe9d0;font:400 calc(38*var(--u)) 'Pinyon Script',cursive;transition:opacity .3s}
+.canvas:has(.opened) .hint{opacity:0}
+.white,#home .white{background:none;color:#fff;overflow:visible}
+.white h2,.white .link{color:#fff}
+.env2{--w:200;width:calc(var(--w)*var(--u));color:#fff;font-size:calc(22*var(--u));text-transform:uppercase}
+.env2.big{--w:500;position:absolute;left:calc(225*var(--u));top:calc(200*var(--u))}
+.pocket,.pocket>span{display:block;position:absolute}
+.pocket{position:relative;height:calc(var(--w)*.62*var(--u));margin-bottom:calc(14*var(--u));perspective:calc(1400*var(--u))}
+.e-back{inset:0;background:#4d000a;box-shadow:0 calc(14*var(--u)) calc(26*var(--u)) #0007}
+.e-card{left:6%;right:6%;top:6%;height:88%;z-index:1;background:#fffaf3;border:2px solid #c9a15a;color:#700010;text-transform:none;font:400 calc(var(--w)*.09*var(--u)) 'Pinyon Script',cursive;padding-top:4%;line-height:1.3;transition:transform .9s cubic-bezier(.3,.8,.3,1)}
+.e-card small{display:block;font:400 .4em 'Cormorant Garamond',serif}
+.e-front{inset:0;z-index:2;clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%);background:linear-gradient(to top right,#a00d20 49.6%,transparent 50%) left/50% 100% no-repeat,linear-gradient(to top left,#a00d20 49.6%,transparent 50%) right/50% 100% no-repeat,linear-gradient(#c01c30,#ab1124)}
+.e-flap{left:0;top:0;width:100%;height:60%;z-index:3;transform-origin:50% 0;clip-path:polygon(0 0,100% 0,53% 97%,50% 100%,47% 97%);background:linear-gradient(#97091b,#c7233a);transition:transform .7s ease-in-out,z-index 0s .35s}
+.seal{left:50%;top:58%;z-index:4;width:16%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f3d79a,#b98a3c 70%);box-shadow:0 3px 8px #0008;display:grid!important;place-items:center;color:#700010;font:400 calc(var(--w)*.08*var(--u)) 'Pinyon Script',cursive;transition:opacity .25s,scale .25s}
+.opened .seal{opacity:0;scale:1.6}
+.opened .e-flap{transform:rotateX(180deg);z-index:0;transition:transform .7s .2s ease-in-out,z-index 0s .55s}
+.opened .e-card{transform:translateY(-52%);transition-delay:.95s}
+.row{align-items:flex-start;top:calc(200*var(--u))}
+section.on{overflow:hidden}
+.conf{position:absolute;top:-20px;width:7px;height:12px;border-radius:2px;opacity:.7;animation:fall linear infinite;pointer-events:none}
+@keyframes fall{to{transform:translate(40px,105dvh) rotate(720deg)}}
+.bands{position:absolute;inset:0;width:100%;height:100%;fill:#d9ad5b;filter:drop-shadow(0 6px 6px #0006)}
+.bl{animation:outl .8s 1.2s forwards ease-in}.br{animation:outr .8s 1.2s forwards ease-in}
+@keyframes outl{to{transform:translate(-110px,30px)}}
+@keyframes outr{to{transform:translate(110px,-30px)}}
+.knot{position:absolute;left:50%;top:50%;width:min(75vw,360px,70dvh);translate:-50% -45%;filter:drop-shadow(0 10px 10px #0007);animation:boing .8s cubic-bezier(.3,1.6,.5,1),fly .7s 1.35s forwards ease-in;overflow:visible}
+@keyframes boing{from{scale:.4;rotate:-20deg;opacity:0}}
+@keyframes fly{to{translate:-50% 40%;rotate:15deg;opacity:0}}
+.loop{transform-origin:160px 122px;animation:loose .6s .9s forwards ease-in}
+.loop.rt{animation-delay:1.05s}
+@keyframes loose{40%{transform:scale(1.12)}to{transform:scale(.1,.5)}}
+.tail{transform-origin:160px 120px;animation:sway 1s ease-in-out 2}.t2{animation-direction:reverse}
+@keyframes sway{50%{transform:rotate(7deg)}}
+#paper .bg{position:absolute;inset:-20%;transform:rotate(-8deg);display:flex;flex-direction:column;justify-content:space-around;white-space:nowrap;font:400 3.2rem 'Pinyon Script',cursive;color:#ffffff1f}
+.bg div{animation:drift 30s linear infinite alternate}.bg div:nth-child(even){animation-direction:alternate-reverse}
+@keyframes drift{from{transform:translateX(-160px)}to{transform:translateX(160px)}}
+#paper h3{font:700 2.3rem 'Caveat',cursive;color:var(--red);line-height:1.2}
+#paper p{white-space:pre-line;font:500 1.45rem/32px 'Caveat',cursive;margin-top:8px}
+.heart{display:block;text-align:right;color:#b98a3c;font-size:2rem;animation:sway 2s infinite}
+.scroll{position:relative;z-index:1;width:min(86vw,440px)}
+.roll{display:block;position:relative;z-index:2;height:34px;margin:0 -14px;border-radius:17px;background:linear-gradient(#b8935a,#fff1cf 32%,#e8cd97 60%,#96713c);box-shadow:0 8px 14px #0007}
+.roll::before,.roll::after{content:"";position:absolute;top:5px;width:16px;height:24px;border-radius:50%;left:-9px;background:radial-gradient(circle,#96713c 25%,#f3ddab 30% 50%,#a98248 58%)}
+.roll::after{left:auto;right:-9px}
+#paper article{margin:-12px 8px;max-height:68dvh;overflow:auto;padding:36px 30px 28px;text-align:left;color:#4a2a14;background:radial-gradient(ellipse at center,#fff7e3 55%,#ecd6a6);box-shadow:0 14px 34px #0008;animation:unroll 1.2s cubic-bezier(.4,0,.2,1) both}
+@keyframes unroll{from{max-height:0;padding-top:0;padding-bottom:0}to{max-height:68dvh}}
+.x{position:absolute;z-index:3;right:-10px;top:-48px;width:38px;height:38px;border-radius:50%;background:#fff7e3;color:var(--red);font:700 1.1rem sans-serif;box-shadow:0 4px 10px #0006}
+.white .title{left:0;right:0;top:calc(-18*var(--u));text-align:center}
+.white .title h1{font:italic 300 calc(66*var(--u))/1.1 'Cormorant Garamond',serif;text-transform:none;display:block;color:#fff3d6;text-shadow:0 0 calc(18*var(--u)) #e7b96066}
+.title p{display:flex;justify-content:center;align-items:center;gap:calc(12*var(--u));font-size:calc(19*var(--u));font-style:italic;letter-spacing:.12em;color:#f7dfa0}
+.title p::before,.title p::after{content:"";width:calc(90*var(--u));height:1px;background:linear-gradient(90deg,transparent,#f7dfa0,transparent)}
+#home .white .link{left:0!important;right:0;margin:auto;width:max-content}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+*,*::before,*::after{font-family:'Cormorant Garamond',serif!important}
+</style>
+</head>
+<body>
+<main>
+  <section class="on" id="intro">
+    <div class="stage"><div class="canvas">
+      <p class="hint">Tap the envelope to open</p>
+      <button class="env2 big" onclick="openIntro(this)" aria-label="Open the envelope"><span class="pocket"><span class="e-back"></span><span class="e-card">Happy New Year<small>a little something for 2027</small></span><span class="e-front"></span><span class="e-flap"></span><span class="seal">M</span></span></button>
+    </div></div>
+  </section>
+
+  <section id="home">
+    <div class="stage"><div class="canvas"><div class="white">
+      <div class="title"><h1>Happy New Year</h1><p>✦ from @gaanggers to Maha ✦</p></div>
+      <label class="ph" style="left:calc(18*var(--u));top:calc(152*var(--u));width:calc(225*var(--u));height:calc(209*var(--u))">Add photo<input type="file" accept="image/*" hidden><img src="foto1.jpg" alt="" onerror="this.hidden=true"></label>
+      <label class="ph" style="left:calc(294*var(--u));top:calc(93*var(--u));width:calc(319*var(--u));height:calc(306*var(--u))">Add photo<input type="file" accept="image/*" hidden><img src="foto2.jpg" alt="" onerror="this.hidden=true"></label>
+      <label class="ph" style="left:calc(654*var(--u));top:calc(152*var(--u));width:calc(226*var(--u));height:calc(210*var(--u))">Add photo<input type="file" accept="image/*" hidden><img src="foto3.jpg" alt="" onerror="this.hidden=true"></label>
+      <span class="tag script" style="left:calc(274*var(--u));top:calc(147*var(--u));width:calc(71*var(--u));height:calc(25*var(--u))">2026</span>
+      <span class="tag script" style="left:calc(574*var(--u));top:calc(262*var(--u));width:calc(72*var(--u));height:calc(31*var(--u))">2027</span>
+      <button class="link" style="left:calc(401*var(--u));top:calc(405*var(--u))" onclick="go('letters')">Open your cards</button>
+    </div></div></div>
+  </section>
+
+  <section id="letters">
+    <div class="stage"><div class="canvas"><div class="white">
+      <h2><b>C</b>hoose a card</h2>
+      <div class="row"><button class="env2" onclick="openCard(this,0)"><span class="pocket"><span class="e-back"></span><span class="e-card">open me</span><span class="e-front"></span><span class="e-flap"></span><span class="seal">M</span></span>Card 1</button><button class="env2" onclick="openCard(this,1)"><span class="pocket"><span class="e-back"></span><span class="e-card">open me</span><span class="e-front"></span><span class="e-flap"></span><span class="seal">M</span></span>Card 2</button><button class="env2" onclick="openCard(this,2)"><span class="pocket"><span class="e-back"></span><span class="e-card">open me</span><span class="e-front"></span><span class="e-flap"></span><span class="seal">M</span></span>Card 3</button></div>
+      <button class="link back2" onclick="go('home')">Back</button>
+    </div></div></div>
+  </section>
+
+  <section id="bow">
+  <svg class="bands" viewBox="0 0 100 100" preserveAspectRatio="none"><path class="bl" d="M-2 47Q25 53 51 49L51 56Q25 60-2 54Z"/><path class="br" d="M102 47Q75 41 49 49L49 56Q75 48 102 54Z"/></svg>
+  <svg class="knot" viewBox="0 0 320 300">
+    <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3cc"/><stop offset=".35" stop-color="#d9ad5b"/><stop offset=".65" stop-color="#ffe9ad"/><stop offset="1" stop-color="#b08436"/></linearGradient></defs>
+    <path class="tail" fill="url(#g)" d="M150 120C130 170 80 180 70 270l24-14 18 22C105 220 165 195 172 125Z"/>
+    <path class="tail t2" fill="url(#g)" d="M170 120C185 180 245 190 255 265l-25-10-14 24C225 220 155 195 148 125Z"/>
+    <g class="loop lf"><path fill="url(#g)" d="M155 115C120 40 30 15 14 70S70 180 155 130Z"/><path fill="#8f6a24" opacity=".65" d="M150 116C115 75 55 55 42 82s40 62 108 40Q95 105 150 116Z"/></g>
+    <g class="loop rt"><path fill="url(#g)" d="M165 115C200 40 290 15 306 70s-56 110-141 60Z"/><path fill="#8f6a24" opacity=".65" d="M170 116c35-41 95-61 108-34s-40 62-108 40q55-17 0-6Z"/></g>
+    <path fill="url(#g)" stroke="#a87c30" d="M137 102q23-12 46 0 9 22 0 42-23 12-46 0-9-20 0-42Z"/>
+  </svg>
+</section>
+
+  <section id="paper">
+    <div class="bg"></div>
+    <div class="scroll">
+      <button class="x" onclick="go('letters')" aria-label="Close letter">✕</button>
+      <span class="roll"></span>
+      <article><h3 id="title"></h3><p id="text"></p><span class="heart">✦</span></article>
+      <span class="roll"></span>
+    </div>
+  </section>
+</main>
+
+<script>
+// ===== EDIT YOUR LETTERS HERE =====
+const LETTERS = [
+{title:"Happy New Year!", text:`Dear Maha,
+
+Happy New Year! Thank you for being such a fun friend all through 2026.
+
+I hope 2027 brings you good things, great health, and lots of good food.
+
+From,
+@gaanggers`},
+{title:"Thank you", text:`Dear Maha,
+
+Thank you for listening to my stories, laughing at the silly stuff, and being there when I needed a friend.
+
+You're awesome, seriously.
+
+From,
+@gaanggers`},
+{title:"For 2027", text:`Dear Maha,
+
+I hope your plans work out, one by one.
+
+And let's actually hang out more this year, not just talk about it.
+
+From,
+@gaanggers`}
+];
+
+function go(id){
+  document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===id));
+}
+function openIntro(el){
+  el.classList.add('opened');
+  el.disabled=true;
+  setTimeout(()=>{go('home');el.classList.remove('opened');el.disabled=false},2400);
+}
+let busy=false;
+function openCard(el,i){
+  if(busy)return; busy=true;
+  el.classList.add('opened');
+  setTimeout(()=>go('bow'),2100);
+  setTimeout(()=>{
+    document.getElementById('title').textContent=LETTERS[i].title;
+    document.getElementById('text').textContent=LETTERS[i].text;
+    el.classList.remove('opened'); go('paper'); busy=false;
+  },4100);
+}
+// click a photo box to try a photo (preview only, not saved)
+document.querySelectorAll('.ph input').forEach(inp=>inp.onchange=()=>{
+  if(!inp.files[0])return;
+  const img=inp.parentNode.querySelector('img');
+  img.src=URL.createObjectURL(inp.files[0]);
+  img.hidden=false;
+});
+document.querySelector('.bg').innerHTML=Array.from({length:14},()=>'<div>'+'happy new year ✦ '.repeat(12)+'</div>').join('');
+document.querySelectorAll('#bow,#paper').forEach(sec=>{
+  for(let i=0;i<28;i++){
+    const c=document.createElement('i');c.className='conf';
+    c.style.cssText=`left:${Math.random()*100}%;background:${['#f7dfa0','#fff','#e8919c'][i%3]};animation-duration:${4+Math.random()*5}s;animation-delay:-${Math.random()*8}s`;
+    sec.appendChild(c);
+  }
+});
+</script>
+</body>
+</html>
